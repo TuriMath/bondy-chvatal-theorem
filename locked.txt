@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+183ae870fa3c9d3bf908091791919e88756f00ae032d25aebd0e0bf486bbd5aa  Theorems/BondyChvatal/A.lean
+734c2f6e390b3971510c3c6ba29d62f6eec0e26a7936507212db2e5a71f2af30  Theorems/BondyChvatal/B.lean
+fcea1a75357d87e064d3e1d921020dfba4b3bb953f4ea799b15aae9b876daf24  Theorems/BondyChvatal/Equiv.lean
