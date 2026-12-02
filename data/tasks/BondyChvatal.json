@@ -1,0 +1,14 @@
+{
+  "slug": "BondyChvatal",
+  "issue": "TuriMath/bondy-chvatal-theorem#1",
+  "tier": 3,
+  "source": "Bondy and Chvátal, A method in graph theory, Discrete Math. 15 (1976) 111-135; Wikipedia, Hamiltonian path, section Bondy–Chvátal theorem",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Finset.inter_nonempty_of_card_lt_card_add_card", "Finset.card_image_of_injective", "Fin.val_add_eq_ite", "finRotate_apply", "Finite.injective_iff_bijective"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Proved via B (Fin n, permutation form) and the locked equivalence. Key lemma: Ore rotation argument by pigeonhole on successors of neighbours of u versus neighbours of v along the Hamiltonian path of G; new cycle is the prefix, then the reversed suffix. Hamiltonicity of G implies that of H by monotonicity along the chain; closedness of H is not needed."
+}
