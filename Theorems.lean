@@ -2,3 +2,4 @@
 import Theorems.BondyChvatal.A
 import Theorems.BondyChvatal.B
 import Theorems.BondyChvatal.Equiv
+import Theorems.BondyChvatal.Proof
