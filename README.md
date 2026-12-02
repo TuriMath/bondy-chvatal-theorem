@@ -1,27 +1,22 @@
-# <Theorem name>
+# Bondy–Chvátal theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+The closure `cl(G)` of a graph `G` on `n` vertices is obtained by repeatedly adding an edge `uv` between non-adjacent vertices with `deg u + deg v ≥ n`, until no such pair remains. A graph is Hamiltonian if and only if its closure is Hamiltonian. In Lean, the closure is stated as any graph `H` reachable from `G` by closure steps with no further step possible, for `n ≥ 3`.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Hamiltonian path" (section "Bondy–Chvátal theorem"); J. A. Bondy and V. Chvátal, Discrete Math. 15 (1976) 111–135.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/BondyChvatal/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Proved for statement `B` (`Fin n`, permutation form) and transferred by the locked equivalence. The key lemma is Ore's rotation argument: a pigeonhole on the successors of the neighbours of `u` against the neighbours of `v` along the Hamiltonian path of `G`; the new cycle is the prefix followed by the reversed suffix. Hamiltonicity of `G` implies that of `H` by monotonicity along the chain; closedness of `H` is not needed.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `Finset.inter_nonempty_of_card_lt_card_add_card`, `Finset.card_image_of_injective`, `Fin.val_add_eq_ite`, `finRotate_apply`, `Finite.injective_iff_bijective`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
